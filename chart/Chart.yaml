@@ -1,0 +1,7 @@
+apiVersion: v2
+name: fakeapi
+description: A fake simple REST API for testing
+maintainers:
+  - name: Leonardo A. Alvarenga
+version: 0.1.0
+appVersion: "0.1.0"

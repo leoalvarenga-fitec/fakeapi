@@ -1,0 +1,24 @@
+namespace:
+  name: fakeapi
+
+deployment:
+  name: fakeapi
+  replicas: 1
+  image: ghcr.io/leoalvarenga-fitec/fakeapi:latest
+  containerPort: 3000
+  resources:
+    requests:
+      cpu: 50m
+      memory: 30Mi
+    limits:
+      cpu: 150m
+      memory: 300Mi
+
+service:
+  name: fakeapi-service
+  type: NodePort
+  port:
+    name: http
+    port: 3000
+    targetPort: 3000
+    nodePort: 30333
