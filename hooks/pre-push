@@ -1,0 +1,50 @@
+#!/usr/bin/env bash
+
+# Version: 1.1.0 - Last update: Leonardo Alvarenga, 26-11-2025
+
+LOCAL_REF=$1
+LOCAL_SHA=$2
+REMOTE_REF=$3
+REMOTE_SHA=$4
+
+RED='\033[0;31m'
+GREEN='\033[0;32m'
+YELLOW='\033[1;33m'
+NC='\033[0m'
+
+echo -e ""
+
+CURRENT_BRANCH=$(git symbolic-ref --short HEAD)
+BRANCH_PATTERN="^(docs|feature|fix|hotfix|release|bugfix)/[A-Z]{2,}[0-9]+-[0-9]+-[a-z0-9-]+|^(docs|feature|fix|hotfix|release|bugfix)/[a-z0-9][a-z0-9._-]*[a-z0-9]$|^(develop|main|master|HEAD)$"
+
+if ! echo "$CURRENT_BRANCH" | grep -qE "$BRANCH_PATTERN"; then
+    echo -e "${RED}❌ Invalid branch name: $CURRENT_BRANCH${NC}"
+    echo -e "Please rename your branch using:"
+    echo -e "  git branch -m <current-name> <new-name>"
+    echo ""
+
+    echo -e "Valid patterns:"
+    echo -e "  • feature/ticket-description"
+    echo -e "  • fix/some-sort-of-fix-usually-not-tracked"
+    echo -e "  • bugfix/bug-description"
+    echo -e "  • hotfix/urgent-fix" 
+    echo -e "  • release/version"
+    echo -e "  • chore/task-description"
+    echo -e "  • docs/documentation-update"
+    echo -e "  • main, develop"
+    echo ""
+
+    echo -e "Examples:"
+    echo -e "  ✅ feature/user-authentication"
+    echo -e "  ✅ fix/login-validation"
+    echo -e "  ❌ my_feature_branch"
+    echo -e "  ❌ FIX_LOGIN_ISSUE"
+    echo -e "\n"
+
+    exit 1
+fi
+
+echo -e "${GREEN}✓ Branch name valid: $CURRENT_BRANCH${NC}"
+echo -e "\n"
+
+exit 0
